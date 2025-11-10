@@ -3,56 +3,255 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Banco Cucuta Express - ChatBot</title>
+    <title>BancoSeguro - Tu banco de confianza</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <header class="header">
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="container">
             <div class="logo">
-                <h1>🏦 Banco Cucuta Express</h1>
-                <p class="subtitle">Asistente Virtual</p>
+                <h1>💳 BancoSeguro</h1>
             </div>
-            <div class="controls">
-                <button id="startBtn" class="btn btn-primary">🎤 Iniciar Sesión</button>
-                <button id="stopBtn" class="btn btn-secondary" disabled>⏹ Detener</button>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="#" class="btn-login">Acceder</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
-        </header>
+        </div>
+    </nav>
 
-        <main class="chat-container">
-            <div id="chatMessages" class="chat-messages">
-                <div class="message bot-message">
-                    <div class="message-content">
-                        <p>¡Hola! Soy el asistente virtual del Banco Cucuta Express. Haz clic en "Iniciar Sesión" para comenzar.</p>
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Banca digital para tu futuro</h2>
+                <p>Gestiona tus finanzas de forma segura y sencilla desde cualquier lugar</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">Abrir cuenta</button>
+                    <button class="btn btn-secondary">Más información</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="card-mockup"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="services">
+        <div class="container">
+            <h2 class="section-title">Nuestros Servicios</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon">💰</div>
+                    <h3>Cuentas de Ahorro</h3>
+                    <p>Ahorra con las mejores tasas de interés del mercado</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">💳</div>
+                    <h3>Tarjetas de Crédito</h3>
+                    <p>Tarjetas con beneficios exclusivos y sin anualidad</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🏠</div>
+                    <h3>Préstamos</h3>
+                    <p>Créditos hipotecarios y personales a tu medida</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">📱</div>
+                    <h3>Banca Móvil</h3>
+                    <p>Gestiona tus cuentas desde tu smartphone</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="productos" class="products">
+        <div class="container">
+            <h2 class="section-title">Productos Destacados</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-badge">Popular</div>
+                    <h3>Cuenta Joven</h3>
+                    <div class="price">$0<span>/mes</span></div>
+                    <ul class="features">
+                        <li>✓ Sin comisiones</li>
+                        <li>✓ Tarjeta de débito gratis</li>
+                        <li>✓ Transferencias ilimitadas</li>
+                        <li>✓ App móvil</li>
+                    </ul>
+                    <button class="btn btn-primary">Contratar</button>
+                </div>
+                <div class="product-card featured">
+                    <div class="product-badge">Recomendado</div>
+                    <h3>Cuenta Premium</h3>
+                    <div class="price">$15<span>/mes</span></div>
+                    <ul class="features">
+                        <li>✓ Todo lo de Cuenta Joven</li>
+                        <li>✓ Asesor personal</li>
+                        <li>✓ Seguros incluidos</li>
+                        <li>✓ Cashback 2%</li>
+                    </ul>
+                    <button class="btn btn-primary">Contratar</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-badge">Empresas</div>
+                    <h3>Cuenta Business</h3>
+                    <div class="price">$50<span>/mes</span></div>
+                    <ul class="features">
+                        <li>✓ Gestión de nómina</li>
+                        <li>✓ TPV incluido</li>
+                        <li>✓ Línea de crédito</li>
+                        <li>✓ Soporte 24/7</li>
+                    </ul>
+                    <button class="btn btn-primary">Contratar</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadora de préstamos -->
+    <section class="calculator">
+        <div class="container">
+            <h2 class="section-title">Calcula tu préstamo</h2>
+            <div class="calculator-box">
+                <div class="calculator-inputs">
+                    <div class="input-group">
+                        <label>Cantidad a solicitar</label>
+                        <input type="range" id="amount" min="1000" max="50000" value="10000" step="1000">
+                        <span id="amountValue">$10,000</span>
+                    </div>
+                    <div class="input-group">
+                        <label>Plazo (meses)</label>
+                        <input type="range" id="months" min="12" max="60" value="24" step="12">
+                        <span id="monthsValue">24 meses</span>
+                    </div>
+                </div>
+                <div class="calculator-result">
+                    <h3>Cuota mensual estimada</h3>
+                    <div class="monthly-payment" id="monthlyPayment">$458</div>
+                    <p class="interest-note">TIN 5.5% - TAE 5.64%</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contact">
+        <div class="container">
+            <h2 class="section-title">Contáctanos</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Estamos aquí para ayudarte</h3>
+                    <div class="contact-item">
+                        <span class="icon">📞</span>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <p>900 123 456</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="icon">✉️</span>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@bancoseguro.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <span class="icon">📍</span>
+                        <div>
+                            <h4>Oficinas</h4>
+                            <p>Más de 500 oficinas en todo el país</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="Nombre completo" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="tel" placeholder="Teléfono" required>
+                    <textarea placeholder="Mensaje" rows="4" required></textarea>
+                    <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>BancoSeguro</h4>
+                    <p>Tu banco de confianza desde 1990</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Productos</h4>
+                    <ul>
+                        <li><a href="#">Cuentas</a></li>
+                        <li><a href="#">Tarjetas</a></li>
+                        <li><a href="#">Préstamos</a></li>
+                        <li><a href="#">Inversiones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ayuda</h4>
+                    <ul>
+                        <li><a href="#">Preguntas frecuentes</a></li>
+                        <li><a href="#">Seguridad</a></li>
+                        <li><a href="#">Términos y condiciones</a></li>
+                        <li><a href="#">Privacidad</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Síguenos</h4>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Twitter</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">LinkedIn</a>
                     </div>
                 </div>
             </div>
-
-            <div class="quick-options" id="quickOptions" style="display: none;">
-                <h3>Opciones rápidas:</h3>
-                <div class="options-grid">
-                    <button class="option-btn" data-option="A">(A) Abrir cuenta</button>
-                    <button class="option-btn" data-option="B">(B) Cerrar cuenta</button>
-                    <button class="option-btn" data-option="C">(C) Abrir cuenta semilla</button>
-                    <button class="option-btn" data-option="D">(D) Abrir CDT</button>
-                    <button class="option-btn" data-option="E">(E) Retirarse del banco</button>
-                    <button class="option-btn" data-option="F">(F) Agendar cita</button>
-                    <button class="option-btn" data-option="G">(G) Solicitar préstamo</button>
-                    <button class="option-btn" data-option="H">(H) Hablar con asesor</button>
-                </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 BancoSeguro. Todos los derechos reservados.</p>
             </div>
+        </div>
+    </footer>
 
-            <div class="input-area">
-                <input type="text" id="userInput" class="input-field" placeholder="Escribe tu mensaje o usa el micrófono..." disabled>
-                <button id="sendBtn" class="btn btn-send" disabled>📤 Enviar</button>
-            </div>
-
-            <div class="status-bar">
-                <span id="statusText">Listo para iniciar</span>
-                <span id="micIndicator" class="mic-indicator" style="display: none;">🎤 Escuchando...</span>
-            </div>
-        </main>
-    </div>
+    <!-- Chatbot de voz Vapi -->
+    <vapi-widget
+        public-key="4901eccb-a205-4107-bc37-ed2d5fc3fc75"
+        assistant-id="823098d4-9635-4365-9df4-0a342bbf53cc"
+        mode="voice"
+        theme="dark"
+        base-bg-color="#000000"
+        accent-color="#14B8A6"
+        cta-button-color="#000000"
+        cta-button-text-color="#ffffff"
+        border-radius="large"
+        size="full"
+        position="bottom-right"
+        title="TALK WITH AI"
+        start-button-text="Start"
+        end-button-text="End Call"
+        chat-first-message="Hey, How can I help you today?"
+        chat-placeholder="Type your message..."
+        voice-show-transcript="true"
+        consent-required="true"
+        consent-title="Terms and conditions"
+        consent-content="By clicking "Agree," and each time I interact with this AI agent, I consent to the recording, storage, and sharing of my communications with third-party service providers, and as otherwise described in our Terms of Service."
+        consent-storage-key="vapi_widget_consent">
+    </vapi-widget>
+    <script src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" async type="text/javascript"></script>
 
     <script src="script.js"></script>
 </body>
