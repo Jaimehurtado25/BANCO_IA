@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco Cucuta Express - ChatBot</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>🏦 Banco Cucuta Express</h1>
+                <p class="subtitle">Asistente Virtual</p>
+            </div>
+            <div class="controls">
+                <button id="startBtn" class="btn btn-primary">🎤 Iniciar Sesión</button>
+                <button id="stopBtn" class="btn btn-secondary" disabled>⏹ Detener</button>
+            </div>
+        </header>
+
+        <main class="chat-container">
+            <div id="chatMessages" class="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>¡Hola! Soy el asistente virtual del Banco Cucuta Express. Haz clic en "Iniciar Sesión" para comenzar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-options" id="quickOptions" style="display: none;">
+                <h3>Opciones rápidas:</h3>
+                <div class="options-grid">
+                    <button class="option-btn" data-option="A">(A) Abrir cuenta</button>
+                    <button class="option-btn" data-option="B">(B) Cerrar cuenta</button>
+                    <button class="option-btn" data-option="C">(C) Abrir cuenta semilla</button>
+                    <button class="option-btn" data-option="D">(D) Abrir CDT</button>
+                    <button class="option-btn" data-option="E">(E) Retirarse del banco</button>
+                    <button class="option-btn" data-option="F">(F) Agendar cita</button>
+                    <button class="option-btn" data-option="G">(G) Solicitar préstamo</button>
+                    <button class="option-btn" data-option="H">(H) Hablar con asesor</button>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="userInput" class="input-field" placeholder="Escribe tu mensaje o usa el micrófono..." disabled>
+                <button id="sendBtn" class="btn btn-send" disabled>📤 Enviar</button>
+            </div>
+
+            <div class="status-bar">
+                <span id="statusText">Listo para iniciar</span>
+                <span id="micIndicator" class="mic-indicator" style="display: none;">🎤 Escuchando...</span>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
